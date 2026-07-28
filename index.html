@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gabor Fekete is an AI and software engineer in Switzerland building practical automation systems for SMBs and personal finance workflows.">
+  <title>Gabor Fekete | AI Automation Engineer</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --paper: #fffaf1;
+      --ink: #1f241f;
+      --muted: #62675d;
+      --line: #d8cfbf;
+      --accent: #2f6f5e;
+      --accent-strong: #174d3f;
+      --sand: #e8dec9;
+      --shadow: 0 24px 60px rgba(31, 36, 31, 0.11);
+      color-scheme: light;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(47, 111, 94, 0.10), transparent 34rem),
+        linear-gradient(180deg, #fbf7ee 0%, var(--bg) 55%, #efe6d5 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 56px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 58px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .mark::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(47, 111, 94, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 42px;
+      align-items: end;
+      margin-bottom: 46px;
+    }
+
+    .eyebrow {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0 0 18px;
+      color: var(--accent-strong);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 28px 0 0;
+      max-width: 690px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.55;
+    }
+
+    .card {
+      background: rgba(255, 250, 241, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .profile-card {
+      display: grid;
+      gap: 22px;
+    }
+
+    .portrait {
+      min-height: 210px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(47, 111, 94, 0.92), rgba(23, 77, 63, 0.92)),
+        repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,0.1) 18px 19px);
+      color: #f9f2e5;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .portrait strong {
+      display: block;
+      font-size: 58px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .portrait span {
+      display: block;
+      margin-top: 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.86;
+    }
+
+    .meta {
+      display: grid;
+      gap: 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .meta b { color: var(--ink); }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 26px;
+      align-items: start;
+      margin-top: 26px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .work-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .work-item {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .work-item:first-child { border-top: 0; padding-top: 0; }
+
+    .work-item h3 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .tag {
+      align-self: start;
+      justify-self: start;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--accent-strong);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .work-item p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .principle {
+      background: rgba(255, 250, 241, 0.64);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 170px;
+    }
+
+    .principle strong {
+      display: block;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .contact {
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      background: var(--ink);
+      color: #fff8ea;
+      border-radius: 28px;
+      padding: 28px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .contact p { margin: 0; color: rgba(255, 248, 234, 0.74); line-height: 1.55; }
+    .contact strong { display: block; margin-bottom: 6px; color: #fff8ea; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #fff8ea;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      outline: 3px solid rgba(255, 248, 234, 0.28);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .page { width: min(100% - 28px, 680px); padding-top: 24px; }
+      .nav { align-items: flex-start; margin-bottom: 42px; }
+      .nav-links { display: none; }
+      .hero,
+      .section-grid { grid-template-columns: 1fr; }
+      .hero { gap: 26px; }
+      .work-item { grid-template-columns: 1fr; gap: 10px; }
+      .principles { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .button { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="mark">Gabor Fekete</div>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/gaborfekete85">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">AI automation · software engineering · Switzerland</p>
+        <h1 id="intro-title">Practical AI systems for real work.</h1>
+        <p class="lead">I’m Gabor Fekete, an AI and software engineer based in Killwangen, Switzerland. I build local-first automation, agent workflows, dashboards, and pragmatic software for SMB operations and personal finance.</p>
+      </div>
+      <aside class="card profile-card" aria-label="Profile summary">
+        <div class="portrait"><div><strong>GF</strong><span>Engineer · Builder · Operator</span></div></div>
+        <div class="meta">
+          <div><b>Focus:</b> Python-first AI automation, LLM orchestration, integrations, and useful dashboards.</div>
+          <div><b>Direction:</b> AI automation consultancy for Switzerland and DACH SMBs.</div>
+          <div><b>Style:</b> clear, grounded, useful, no hype.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-grid card" id="work" aria-labelledby="work-title">
+      <div>
+        <h2 id="work-title">What I’m building around.</h2>
+        <p class="section-note">The theme is simple: use AI where it removes operational friction, keep systems understandable, and prefer tools people can actually run.</p>
+      </div>
+      <div class="work-list">
+        <article class="work-item">
+          <span class="tag">Automation</span>
+          <div>
+            <h3>AI workflows for SMB operations</h3>
+            <p>Practical agents and scripts for recurring business tasks: research, reporting, document handling, customer operations, and internal tooling.</p>
+          </div>
+        </article>
+        <article class="work-item">
+          <span class="tag">Engineering</span>
+          <div>
+            <h3>Python-first systems and integrations</h3>
+            <p>APIs, CLIs, MCP tools, dashboards, and orchestration glue that connects models with existing business processes.</p>
+          </div>
+        </article>
+        <article class="work-item">
+          <span class="tag">Finance</span>
+          <div>
+            <h3>Portfolio Manager</h3>
+            <p>A personal finance and portfolio tracking automation, built for personal use first with a possible SaaS path later.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="principles" id="principles" aria-label="Working principles">
+      <div class="principle">
+        <strong>Useful beats flashy.</strong>
+        <p>Automation should save time, reduce error, or clarify decisions. If it does none of those, it does not belong.</p>
+      </div>
+      <div class="principle">
+        <strong>Local-first where possible.</strong>
+        <p>Use open-source and local tooling by default, then pay for services only when they earn their keep.</p>
+      </div>
+      <div class="principle">
+        <strong>Plain language.</strong>
+        <p>AI work should be understandable to operators, not just impressive to engineers.</p>
+      </div>
+    </section>
+
+    <section class="contact" aria-label="Contact">
+      <p><strong>Want practical AI automation for your business?</strong> Start with a concrete process, a clear pain point, and a working prototype.</p>
+      <a class="button" href="https://github.com/gaborfekete85">View GitHub</a>
+    </section>
+
+    <footer>Built as a small static page. Content reflects current public/professional context.</footer>
+  </main>
+</body>
+</html>
